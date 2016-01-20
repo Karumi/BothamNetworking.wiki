@@ -10,7 +10,8 @@ Alamofire.request(.GET, "https://httpbin.org/get")
 ```swift
 import BothamNetworking
 
-BothamAPIClient(baseEndpoint: "https://httpbin.org").GET("/get") { _ in }
+let httpbinClient = BothamAPIClient(baseEndpoint: "https://httpbin.org")
+httpbinClient.GET("/get")
 ```
 
 ### Response Handling
@@ -29,7 +30,7 @@ Alamofire.request(.GET, "https://httpbin.org/get", parameters: ["foo": "bar"])
          }
 ```
 ```swift
-BothamAPIClient(baseEndpoint: "https://httpbin.org").GET("/get", parameters: ["foo": "bar"]) { result in
+httpbinClient.GET("/get", parameters: ["foo": "bar"]) { result in
     if case let .Success(response) = result {
         print(response)
         print(response.body)
@@ -52,7 +53,7 @@ Alamofire.request(.GET, "https://httpbin.org/get", parameters: ["foo": "bar"])
 ```
 
 ```swift
-BothamAPIClient(baseEndpoint: "https://httpbin.org").GET("/get", parameters: ["foo": "bar"]) { result in
+httpbinClient.GET("/get", parameters: ["foo": "bar"]) { result in
     if case let .Success(response) = result {
         print(response)
         print(response.body)
@@ -72,7 +73,7 @@ Alamofire.request(.GET, "https://httpbin.org/get")
 ```
 
 ```swift
-BothamAPIClient(baseEndpoint: "https://httpbin.org").GET("/get") { result in
+httpbinClient.GET("/get") { result in
     result.mapJSON { json -> () in
         debugPrint(json)
     }
@@ -88,13 +89,11 @@ Alamofire.request(.DELETE, "https://httpbin.org/delete")
 ```
 
 ```swift
-let client = BothamAPIClient(baseEndpoint: "https://httpbin.org")
+httpbinClient.POST("/post")
 
-client.POST("/post") { _ in }
+httpbinClient.PUT("/put")
 
-client.PUT("/put") { _ in }
-
-client.DELETE("/delete") { _ in }
+httpbinClient.DELETE("/delete")
 ```
 
 ### Parameters
@@ -107,8 +106,7 @@ Alamofire.request(.GET, "https://httpbin.org/get", parameters: ["foo": "bar"])
 ```
 
 ```swift
-let client = BothamAPIClient(baseEndpoint: "https://httpbin.org")
-client.GET("/get", parameters: ["foo": "bar"]) { _ in }
+httpbinClient.GET("/get", parameters: ["foo": "bar"])
 // https://httpbin.org/get?foo=bar
 ```
 #### POST Request With URL-Encoded Parameters
@@ -139,7 +137,7 @@ let body = [
     ]
 ]
 
-client.POST("/post", body: body) { _ in }
+httpbinClient.POST("/post", body: body)
 // HTTP body: foo=bar&baz[]=a&baz[]=1&qux[x]=1&qux[y]=2&qux[z]=3
 ```
 #### POST Request with JSON-encoded Parameters
@@ -164,6 +162,6 @@ let body = [
     ]
 ]
 
-client.POST("/post", body: body, headers: ["Content-Type": "application/json"]) { _ in }
+httpbinClient.POST("/post", body: body, headers: ["Content-Type": "application/json"])
 // HTTP body: {"foo": [1, 2, 3], "bar": {"baz": "qux"}}
 ```
